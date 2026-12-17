@@ -1,34 +1,19 @@
-![Go Version](https://img.shields.io/badge/Go-1.20+-00ADD8?style=for-the-badge&logo=go)
-![Wails](https://img.shields.io/badge/Wails-v2-red?style=for-the-badge&logo=wails)
-![FFmpeg](https://img.shields.io/badge/FFmpeg-Full_GPL-5FB925?style=for-the-badge&logo=ffmpeg)
-![Real-ESRGAN](https://img.shields.io/badge/Real--ESRGAN-NCNN_Vulkan-blue?style=for-the-badge)
-![License](https://img.shields.io/badge/License-GPL_v3-yellow?style=for-the-badge)
+# README
 
-**Resynthzer** is a blazing-fast, lightweight, open-source GUI desktop application for media processing. Built with **Go** and **Wails**, it harnesses the raw power of **FFmpeg** and **Real-ESRGAN AI** to compress and upscale your videos, images, and audio seamlessly without the bloated size of commercial software.
+## About
 
----
+This is the official Wails Vanilla-TS template.
 
-## Features
+You can configure the project by editing `wails.json`. More information about the project settings can be found
+here: https://wails.io/docs/reference/project-config
 
-### Video
-*   **AI Upscale:** Transform low-res videos into crisp HD using Real-ESRGAN (GPU-accelerated via Vulkan).
-*   **Standard Upscale:** Fast, CPU-based upscaling using FFmpeg (Lanczos filter) for low-end machines.
-*   **Compression:** Compress videos efficiently using **H.264** or next-gen **AV1** codecs.
+## Live Development
 
-### Photo
-*   **AI Upscale:** 4x Image resolution enhancement with lossless PNG output.
-*   **Compression:** Quickly reduce image file sizes with smart JPG compression.
+To run in live development mode, run `wails dev` in the project directory. This will run a Vite development
+server that will provide very fast hot reload of your frontend changes. If you want to develop in a browser
+and have access to your Go methods, there is also a dev server that runs on http://localhost:34115. Connect
+to this in your browser, and you can call your Go code from devtools.
 
-### Audio
-*   **Compression:** Easily downsample and compress audio files (MP3, WAV, FLAC, etc.) by adjusting the bitrate.
+## Building
 
----
-
-## Tech Stack
-*   **Backend:** Go (Golang)
-*   **Frontend UI:** Wails v2 (Vanilla HTML, CSS, JS - Custom Toast & Progress Bar)
-*   **Core Engines:** 
-    *   `FFmpeg` (Media processing & compression)
-    *   `Real-ESRGAN-ncnn-vulkan` (AI Upscaling)
-
----
+To build a redistributable, production mode package, use `wails build`.

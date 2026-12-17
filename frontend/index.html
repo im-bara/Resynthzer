@@ -3,47 +3,39 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Resynthzer</title>
+    <title>Resynthzer 1.4.4</title>
     <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
-    <header class="titlebar" style="--wails-draggable:drag">
-        <span class="title-text">Resynthzer</span>
-    </header>
-
-    <div id="view-main-menu" class="view-container">
+    <div id="view-main-menu" class="view-container splash-screen">
         <div class="ambient-bg"></div>
         <div class="menu-content floating">
             <h1 class="main-title fade-up-1">Resynth<span class="muted-accent">zer</span></h1>
-            <p class="sub-title fade-up-2">Media Processing Engine</p>
-            <button id="btn-enter" class="btn-elegant fade-up-3">Buka Workspace</button>
+            <p class="sub-title fade-up-2">Crop, enhance, and manage your media with ease</p>
         </div>
     </div>
 
     <div id="view-workspace" class="view-container hidden layout">
         <aside class="sidebar">
             <nav class="menu">
+                <p class="menu-heading">MEDIA TOOLS</p>
                 <button class="menu-item active" data-target="tab-video">
-                    <span>Video Compressor</span>
-                    <span>& Upscale</span>
+                    <span>Video</span>
+                    <small>Compress & upscale</small>
                 </button>
                 <button class="menu-item" data-target="tab-foto">
-                    <span>Foto Compressor</span>
-                    <span>& Upscale</span>
+                    <span>Photo</span>
+                    <small>Crop, enhance & compress</small>
                 </button>
                 <button class="menu-item" data-target="tab-audio">
-                    <span>Audio Compressor</span>
+                    <span>Audio</span>
+                    <small>Compress</small>
                 </button>
+                <p class="menu-heading">MORE</p>
                 <button class="menu-item" data-target="tab-settings">Settings</button>
-                <button class="menu-item" data-target="tab-info">Info</button>
+                <button class="menu-item" data-target="tab-info">Guide</button>
                 <button class="menu-item" data-target="tab-about">About</button>
             </nav>
-            <div class="sidebar-bottom">
-                <button id="btn-back" class="back-btn">
-                    <div class="icon-circle">&lt;</div>
-                    <span>Main Menu</span>
-                </button>
-            </div>
         </aside>
 
         <main class="content">
@@ -53,159 +45,339 @@
                     <svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                         <path d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                     </svg>
-                    <p class="drop-text">Drop your video here</p>
-                    <p class="drop-limits">MP4, MOV, AVI up to 4GB</p>
+                    <p class="drop-text">Choose a video from your computer</p>
+                    <p class="drop-limits">MP4, MOV, AVI · up to 4 GB</p>
                 </div>
                 
-                <p class="dev-note">*Dev Note : Estimated Time is based on your GPU Speed & Vram</p>
+                <p class="dev-note">Processing time depends on your computer and video size.</p>
 
                 <div class="controls-section">
                     <div class="control-group">
-                        <label class="control-label">Processing Mode (Video)</label>
+                        <label class="control-label">What would you like to do?</label>
                         <div class="toggle-group">
-                            <button class="toggle-btn mode-upscale active">UpScale</button>
+                            <button class="toggle-btn mode-upscale active">Upscale</button>
                             <button class="toggle-btn mode-compress">Compress</button>
                         </div>
                     </div>
 
                     <div class="panel-upscale">
                         <div class="control-group">
-                            <label class="control-label">Processing Engine</label>
-                            <select class="custom-select engine-select">
-                                <option value="realesrgan">Real-ESRGAN (AI Upscale)</option>
-                                <option value="ffmpeg">FFmpeg (CPU Only)</option>
+                            <label class="control-label">Processing engine</label>
+                            <select class="custom-select engine-select upscale-engine-select">
+                                <option value="realesrgan">Real-ESRGAN · AI dengan GPU</option>
+                                <option value="ffmpeg">FFmpeg · CPU tanpa AI</option>
                             </select>
+                            <small class="control-help engine-fallback-note">If there is not enough VRAM, processing automatically switches to the CPU with FFmpeg. AI enhancement will not be applied, and processing may take longer.</small>
                         </div>
                         <div class="control-group">
-                            <label class="control-label">Target Resolution</label>
+                            <label class="control-label">Upscaling factor</label>
                             <select class="custom-select resolution-select">
-                                <option value="2">HD to 2K</option>
-                                <option value="4">FHD to 4K</option>
+                                <option value="1.5">1,5×</option>
+                                <option value="2">2×</option>
+                                <option value="3">3×</option>
+                                <option value="4">4×</option>
                             </select>
-                        </div>
-                        <div class="control-group">
-                            <label class="control-label">AI Model</label>
-                            <label class="radio-label"><input type="radio" name="video-ai" checked><span class="radio-custom"></span>Real-ESRGAN (General)</label>
+                            <small class="control-help hidden" id="video-ai-resolution-note">Real-ESRGAN supports 2×, 3×, or 4× upscaling. Choose FFmpeg for 1.5×.</small>
                         </div>
                     </div>
 
                     <div class="panel-compress hidden">
                         <div class="control-group">
-                            <label class="control-label">Processing Engine</label>
+                            <label class="control-label">Processing engine</label>
                             <select class="custom-select engine-select">
-                                <option value="ffmpeg">FFmpeg (CPU Only)</option>
+                                <option value="ffmpeg">FFmpeg · CPU</option>
                             </select>
                         </div>
                         <div class="control-group">
-                            <label class="control-label">Compression Quality (CRF)</label>
+                            <label class="control-label">Compression quality (CRF)</label>
                             <input type="range" min="1" max="50" value="23" class="slider">
                             <span class="slider-val">23 (Balanced)</span>
                         </div>
                         <div class="control-group">
-                            <label class="control-label">Output Format</label>
+                            <label class="control-label">Output format</label>
                             <select class="custom-select"><option>MP4 (H.264)</option><option>MKV (H.265)</option></select>
                         </div>
                     </div>
                 </div>
                 <button class="btn-execute btn-elegant" style="width: 100%; max-width: 600px; margin-top: 30px; border-color: var(--accent-cyan); color: var(--accent-cyan); font-weight: bold; font-size: 1.1rem; padding: 15px;">
-                Generate Output
+                Process video
             </button>
             </div>
 
             <div id="tab-foto" class="tab-content hidden">
+                <header class="tab-heading">
+                    <span class="eyebrow">PHOTO WORKSPACE</span>
+                    <h1>Edit photos with ease</h1>
+                    <p>Choose a photo, select what you want to do, and save the result. Everything runs on your device.</p>
+                </header>
                 <div class="drop-zone">
                     <svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                    <p class="drop-text">Drop your photo here</p>
-                    <p class="drop-limits">JPG, PNG, WEBP</p>
+                    <p class="drop-text">Choose a photo from your computer</p>
+                    <p class="drop-limits">JPG, PNG, WEBP, BMP, TIFF</p>
                 </div>
                 <div class="controls-section" style="margin-top: 20px;">
                     <div class="control-group">
-                        <label class="control-label">Processing Mode (Photo)</label>
-                        <div class="toggle-group">
-                            <button class="toggle-btn mode-upscale active">UpScale</button>
-                            <button class="toggle-btn mode-compress">Compress</button>
+                        <label class="control-label">Step 1 · What would you like to do?</label>
+                        <div class="toggle-group photo-tools">
+                            <button class="toggle-btn mode-upscale mode-btn active" data-mode="upscale">Enhance</button>
+                            <button class="toggle-btn mode-compress mode-btn" data-mode="compress">Compress</button>
+                            <button class="toggle-btn mode-crop mode-btn" data-mode="crop">Crop</button>
                         </div>
                     </div>
                     <div class="panel-upscale">
-                        <div class="control-group"><label class="control-label">Processing Engine</label><select class="custom-select engine-select"><option value="realesrgan">Real-ESRGAN (AI Upscale)</option><option value="ffmpeg">FFmpeg (Lanczos)</option></select></div>
-                        <div class="control-group"><label class="control-label">UpScale Factor</label><select class="custom-select resolution-select"><option value="2">2x Scale</option><option value="3">3x Scale</option><option value="4">4x Scale</option></select></div>
+                        <div class="control-group"><label class="control-label">Enhancement method</label><select class="custom-select engine-select upscale-engine-select"><option value="realesrgan">Real-ESRGAN · AI with GPU</option><option value="ffmpeg">FFmpeg · CPU, no AI</option></select><small class="control-help engine-ai-note">Real-ESRGAN uses AI to enhance photo details.</small><small class="control-help engine-fallback-note">If there is not enough VRAM, processing automatically switches to the CPU with FFmpeg. AI enhancement will not be applied, and processing may take longer.</small></div>
+                        <div class="control-group"><label class="control-label">Output size</label><select class="custom-select resolution-select"><option value="2">2× · Recommended</option><option value="3">3× · Larger</option><option value="4">4× · Largest</option></select></div>
+                        <div class="control-group"><label class="control-label">File format</label><select class="custom-select output-format-select"><option value="png">PNG · Original quality</option><option value="jpg">JPG · Smaller file</option><option value="webp">WEBP · Efficient size</option></select></div>
                     </div>
                     <div class="panel-compress hidden">
-                        <div class="control-group"><label class="control-label">Image Quality</label><input type="range" min="10" max="100" value="80" class="slider"><span class="slider-val">80%</span></div>
-                        <div class="control-group"><label class="control-label">Output Format</label><select class="custom-select"><option>JPG</option><option>WEBP</option></select></div>
+                        <div class="control-group"><label class="control-label">Photo quality</label><input type="range" min="10" max="100" value="80" class="slider"><span class="slider-val">80%</span><small class="control-help">Lower values create smaller files.</small></div>
+                        <div class="control-group"><label class="control-label">File format</label><select class="custom-select output-format-select"><option value="jpg">JPG · Recommended</option><option value="webp">WEBP · More efficient</option><option value="png">PNG · Lossless</option></select></div>
+                    </div>
+                    <div class="panel-crop hidden">
+                        <div class="crop-instructions">
+                            <strong>Step 2 · Select the area to keep</strong>
+                            <span>Drag on the photo to create a crop. Drag inside the selection to move it; hold Shift to redraw. Darkened areas will be removed.</span>
+                        </div>
+                        <div class="crop-tools">
+                            <div class="crop-ratio-control">
+                                <div class="crop-tools-heading">
+                                    <span class="control-label">Aspect ratio</span>
+                                </div>
+                                <div class="crop-ratio-pills" role="group" aria-label="Crop aspect ratio">
+                                    <button class="crop-ratio-pill active" type="button" data-aspect="freeform" aria-pressed="true">Freeform</button>
+                                    <button class="crop-ratio-pill" type="button" data-aspect="1:1" aria-pressed="false">1:1</button>
+                                    <button class="crop-ratio-pill" type="button" data-aspect="4:5" aria-pressed="false">4:5</button>
+                                    <button class="crop-ratio-pill" type="button" data-aspect="3:4" aria-pressed="false">3:4</button>
+                                    <button class="crop-ratio-pill" type="button" data-aspect="16:9" aria-pressed="false">16:9</button>
+                                    <button class="crop-ratio-pill" type="button" data-aspect="9:16" aria-pressed="false">9:16</button>
+                                    <button class="crop-ratio-pill" type="button" data-aspect="original" aria-pressed="false" title="Use the source image's original aspect ratio">Base</button>
+                                </div>
+                                <label class="crop-snap-control enabled" for="crop-center-snap">
+                                    <input id="crop-center-snap" type="checkbox" checked>
+                                    <span><strong>Magnetic Center Snap</strong><small>Align the crop to the image center</small></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="crop-preview-section">
+                            <div class="crop-preview-wrap">
+                                <canvas id="crop-canvas" aria-label="Photo preview and crop selection" hidden></canvas>
+                                <p id="crop-empty" class="crop-empty">Choose a photo to see its preview.</p>
+                            </div>
+                            <div class="crop-output-summary">
+                                <span class="crop-output-label">Crop output</span>
+                                <strong id="crop-dimensions" aria-live="polite">No selection</strong>
+                            </div>
+                        </div>
+                        <div class="control-group crop-format-group"><label class="control-label" for="crop-format">Output image format</label><select class="custom-select output-format-select" id="crop-format"><option value="jpg">JPG · Smaller file</option><option value="png">PNG · Original quality</option><option value="webp">WEBP · Efficient size</option></select></div>
                     </div>
                 </div>
                 <button class="btn-execute btn-elegant" style="width: 100%; max-width: 600px; margin-top: 30px; border-color: var(--accent-cyan); color: var(--accent-cyan); font-weight: bold; font-size: 1.1rem; padding: 15px;">
-                Generate Output
+                Create photo
             </button>
             </div>
 
             <div id="tab-audio" class="tab-content hidden">
                 <div class="drop-zone">
                     <svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
-                    <p class="drop-text">Drop your audio here</p>
+                    <p class="drop-text">Choose an audio file from your computer</p>
                 </div>
                 <div class="controls-section" style="margin-top: 20px;">
                     <div class="control-group">
-                        <label class="control-label">Audio Bitrate</label>
-                        <select class="custom-select"><option>128 kbps</option><option>192 kbps</option><option>320 kbps</option></select>
+                        <label class="control-label">Audio quality</label>
+                        <select class="custom-select" id="audio-bitrate"><option value="128">128 kbps</option><option value="192">192 kbps</option><option value="320">320 kbps</option></select>
                     </div>
                 </div>
                 <button class="btn-execute btn-elegant" style="width: 100%; max-width: 600px; margin-top: 30px; border-color: var(--accent-cyan); color: var(--accent-cyan); font-weight: bold; font-size: 1.1rem; padding: 15px;">
-                    Generate Output
+                    Process audio
                 </button>
             </div>
 
            <div id="tab-settings" class="tab-content hidden">
-                <h2 style="color: var(--accent-cyan);">Global Settings</h2>
+                <h2 style="color: var(--accent-cyan);">General settings</h2>
                 <div class="controls-section">
                     
                     <div class="control-group">
-                        <label class="control-label">VRAM Usage Mode (Base Tile Size)</label>
+                        <label class="control-label">Graphics memory (VRAM) usage</label>
                         <select class="custom-select" id="setting-vram">
-                            <option value="gaming">Safe Mode (128)</option>
-                            <option value="potato">Potato Mode (64)</option>
-                            <option value="beast">Beast Mode (512)</option>
+                            <option value="minimum">Very low · 32</option>
+                            <option value="potato">Low · 64</option>
+                            <option value="gaming">Balanced · 128</option>
+                            <option value="high">High · 256</option>
+                            <option value="beast">Very high · 512</option>
+                        </select>
+                        <small class="control-help">Smaller tile sizes use less GPU memory but may take longer. Applies to Real-ESRGAN processing.</small>
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label" for="setting-theme">Appearance theme</label>
+                        <select class="custom-select" id="setting-theme">
+                            <option value="system">System default</option>
+                            <option value="night">Night</option>
+                            <option value="yami">Dark (Yami)</option>
+                            <option value="day">Light</option>
                         </select>
                     </div>
                     <div class="control-group">
-                        <label class="control-label">Output Directory</label>
-                        <button id="btn-select-dir" class="btn-elegant" style="width:100%; border:1px dashed var(--accent-cyan); color: var(--accent-cyan);">Select Folder...</button>
-                        <p id="output-dir-text" style="font-size: 13px; color: var(--text-muted); margin-top: 10px; word-break: break-all;">Default Output: (App Folder)/Output/</p>
+                        <label class="control-label">Output folder</label>
+                        <button id="btn-select-dir" class="btn-elegant" style="width:100%; border:1px dashed var(--accent-cyan); color: var(--accent-cyan);">Choose folder...</button>
+                        <p id="output-dir-text" style="font-size: 13px; color: var(--text-muted); margin-top: 10px; word-break: break-all;">Default: application folder/Output/</p>
                     </div>
                 </div>
             </div>
             <div id="tab-info" class="tab-content hidden text-block">
-                <h2 style="color: var(--accent-green);">Information</h2>
-                <p><strong>Resynthzer</strong> adalah aplikasi open-source gratis untuk membantu kamu meng-upscale dan mengompres foto maupun video dengan cepat. Semua orang boleh menggunakannya, mempelajari cara kerjanya, dan mengembangkan versinya sendiri.</p>
-                <p>Pilih media, tentukan mode dan engine, lalu klik <strong>Generate Output</strong>. Resynthzer menangani proses pemrosesan secara lokal di komputer kamu, sehingga file media tidak perlu diunggah ke layanan online.</p>
-                <p>Gunakan <strong>Real-ESRGAN</strong> untuk peningkatan berbasis AI, atau <strong>FFmpeg</strong> untuk scaling dan kompresi yang ringan. Performa dan waktu proses bergantung pada ukuran media serta kemampuan CPU, GPU, dan VRAM perangkat.</p>
-                <p>Resynthzer masih dalam tahap pengembangan. Pastikan FFmpeg dan Real-ESRGAN tersedia di folder tools aplikasi sebelum memulai proses.</p>
+                <h2 style="color: var(--accent-green);">Guide</h2>
+                <p><strong>Resynthzer</strong> is a free, open-source app for cropping, enhancing, and compressing photos, as well as processing video and audio. You can use it, study how it works, and create your own versions.</p>
+                <p>Choose your media, select an action, and click the process button. Resynthzer works directly on your computer, so your files are never uploaded to an online service.</p>
+                <p>Use <strong>Real-ESRGAN</strong> to enhance photo details with AI, or <strong>FFmpeg</strong> to upscale, crop, and compress media. Processing time depends on the media size and your device's CPU, GPU, and VRAM.</p>
+                <p>Make sure FFmpeg and Real-ESRGAN are available in the app's <strong>tools</strong> folder before processing.</p>
                 <section class="license-section">
-                    <h3>Licenses</h3>
-                    <p><strong>Resynthzer</strong> is free software licensed under the <strong>GNU General Public License, version 3 (GPLv3)</strong>. You may use, study, modify, and redistribute it under the terms of that license.</p>
-                    <h3>Third-Party Software</h3>
-                    <p><strong>FFmpeg (bundled full build)</strong> is distributed under the <strong>GNU General Public License, version 3 (GPLv3)</strong> because this build includes GPL-licensed components. The complete license notice shipped with the executable is available in <strong>tools/ffmpeg/LICENSE</strong>.</p>
-                    <p><strong>Real-ESRGAN</strong> is distributed under the <strong>MIT License</strong>. The bundled notice also contains the separate MIT License notice for <strong>realsr-ncnn-vulkan</strong>, which is used by the Real-ESRGAN executable.</p>
-                    <p><strong>Real-ESRGAN model files</strong> are distributed with the application as separate assets. Their attribution and license terms may differ from the executable, so retain the included model files and notices when redistributing them.</p>
-                    <p>Resynthzer is an independent application and is not affiliated with the Real-ESRGAN, realsr-ncnn-vulkan, or FFmpeg projects. Please retain the original license notices when redistributing these components.</p>
+                    <h3>License</h3>
+                    <p><strong>Resynthzer</strong> is free software under the <strong>GNU General Public License version 3 (GPLv3)</strong>. You may use, study, modify, and share it under the terms of that license.</p>
+                    <h3>Third-party software</h3>
+                    <p><strong>FFmpeg (the included full build)</strong> is distributed under the <strong>GNU General Public License version 3 (GPLv3)</strong> because it includes GPL-licensed components. The full license notice is available at <strong>tools/ffmpeg/LICENSE</strong>.</p>
+                    <p><strong>Real-ESRGAN</strong> is distributed under the <strong>MIT License</strong>. The included notices also contain a separate license for <strong>realsr-ncnn-vulkan</strong>, which the Real-ESRGAN application uses.</p>
+                    <p><strong>Real-ESRGAN model files</strong> are included as separate assets. Their attribution and license terms may differ from the application, so include the available notices when redistributing them.</p>
+                    <p>Resynthzer is an independent application and is not affiliated with Real-ESRGAN, realsr-ncnn-vulkan, or FFmpeg. Include the original license notices when redistributing these components.</p>
                 </section>
             </div>
 
             <div id="tab-about" class="tab-content hidden text-block">
                 <h2 style="color: var(--accent-red);">About Resynthzer</h2>
-                <p>Version: 1.2.5</p>
-                <p>- Add audio compression feature</p>
-                <p>- Add VRAM usage mode settings</p>
-                <p>- Fixes and improvements</p>
+                <div class="release-eol-notice">
+                    <strong>End of life:</strong> Resynthzer 1.3.6 and earlier are no longer maintained or supported.
+                </div>
+                <details class="release-disclosure">
+                    <summary>Release notes</summary>
+                    <section class="release-notes">
+                    <article class="release-note">
+                        <div class="release-note-header">
+                            <h4>Version 1.4.4 · Interface and VRAM settings</h4>
+                            <span class="release-status current">Latest</span>
+                        </div>
+                        <p class="release-summary">Refines crop controls, adds more VRAM usage levels, and marks older releases as end of life.</p>
+                        <ul>
+                            <li>Improved the crop output summary and synchronized the Magnetic Center Snap control styling.</li>
+                            <li>Added two additional GPU memory levels with guidance on memory use and processing time.</li>
+                            <li>Collapsed release notes by default and marked version 1.3.6 and earlier as end of life.</li>
+                        </ul>
+                    </article>
 
-                <p>Minor Patch</p>
-                <p>- Fixes and improvements (1.2.5)</p>
-                <p>- Add NSIS installer</p>
-                <p>- HOT FIX some Bug about The App can't start properly</p>
-                <p>- HOT FIX performance issues on certain hardware configurations</p>
-                <p>Author: Bara Knight</p>
-                <p>Resynthzer License: GNU General Public License v3.0 (GPLv3)</p>
+                    <article class="release-note">
+                        <div class="release-note-header">
+                            <h4>Version 1.4.3 · Crop ratios and center snap</h4>
+                            <span class="release-status">Previous</span>
+                        </div>
+                        <p class="release-summary">Adds beginner-friendly crop controls and returns the interface to English.</p>
+                        <ul>
+                            <li>Added Freeform, 1:1, 4:5, 3:4, 16:9, 9:16, and Base (original image ratio) presets.</li>
+                            <li>Added Magnetic Center Snap with visual alignment guides.</li>
+                            <li>Restored English UI text throughout the app.</li>
+                        </ul>
+                    </article>
+
+                    <article class="release-note">
+                        <div class="release-note-header">
+                            <h4>Version 1.4.2 · Real-ESRGAN and automatic CPU fallback</h4>
+                            <span class="release-status">Previous</span>
+                        </div>
+                        <p class="release-summary">Restores Real-ESRGAN video enhancement and helps processing continue when VRAM is insufficient.</p>
+                        <ul>
+                            <li>Re-enabled Real-ESRGAN as an option for video upscaling.</li>
+                            <li>Automatically falls back to FFmpeg on the CPU if Real-ESRGAN fails due to insufficient VRAM.</li>
+                            <li>Shows a notification when switching to the CPU and explains how the result differs.</li>
+                        </ul>
+                    </article>
+
+                    <article class="release-note">
+                        <div class="release-note-header">
+                            <h4>Version 1.4.1 · Indonesian interface</h4>
+                            <span class="release-status">Previous</span>
+                        </div>
+                        <p class="release-summary">The entire interface was translated into Indonesian for easier use.</p>
+                        <ul>
+                            <li>Translated menus, settings, guides, notifications, and action options into Indonesian.</li>
+                            <li>Restored the 1.3.6 release notes and preserved the 1.4.0 history.</li>
+                            <li>New UI elements for better navigation and usability.</li>
+                        </ul>
+                    </article>
+
+                    <article class="release-note">
+                        <div class="release-note-header">
+                            <h4>Version 1.4.0 · Crop and photo tools</h4>
+                            <span class="release-status">Previous</span>
+                        </div>
+                        <p class="release-summary">Easier-to-use photo tools, including cropping with a live preview.</p>
+                        <ul>
+                            <li>Added interactive photo cropping with a live preview.</li>
+                            <li>Updated the interface and instructions to help beginners choose photo tools.</li>
+                        </ul>
+                    </article>
+
+                    <article class="release-note">
+                        <div class="release-note-header">
+                            <h4>Version 1.3.6 · Improvements and fixes</h4>
+                            <span class="release-status eol">End of life</span>
+                        </div>
+                        <ul>
+                            <li>Improved usability and fixed several issues.</li>
+                            <li>Fixed the default output folder behavior.</li>
+                            <li>Added Night, Dark, Light, and System Default themes.</li>
+                            <li>Automatically saves and restores the theme, VRAM mode, and output folder settings.</li>
+                            <li>Added a faster automatic splash screen.</li>
+                            <li>Added release notes and third-party license information for FFmpeg and Real-ESRGAN.</li>
+                            <li>Prevents output files from being overwritten by using unique output names.</li>
+                        </ul>
+                    </article>
+
+                    <article class="release-note">
+                        <div class="release-note-header">
+                            <h4>Version 1.3.5</h4>
+                            <span class="release-status eol">End of life</span>
+                        </div>
+                        <ul>
+                            <li>Fixed video and photo upscaling with FFmpeg.</li>
+                            <li>Removed the Real-ESRGAN dependency for video upscaling.</li>
+                            <li>Fixed an issue where the app icon was not displayed.</li>
+                            <li>Reduced storage use from 220 MB to about 130 MB.</li>
+                            <li>Improved processing performance.</li>
+                            <li>Added output options for photo processing.</li>
+                        </ul>
+                    </article>
+
+                    <article class="release-note">
+                        <div class="release-note-header">
+                            <h4>Versions 1.3.1 and earlier</h4>
+                            <span class="release-status eol">End of life</span>
+                        </div>
+                        <ul>
+                            <li>This version no longer receives updates. Use the latest version for new features and fixes.</li>
+                            <li>This version is no longer maintained or supported.</li>
+                            <li>Some features may not work as expected.</li>
+                            <li>Warning: this version may have issues or instability.</li>
+                        </ul>
+                    </article>
+                    </section>
+                </details>
+
+                <p style="color: var(--accent-blue);"><strong>Author: Bara Ksatria (im_bara)</strong></p>
+                <p>Resynthzer license: GNU General Public License v3.0 (GPLv3)</p>
+
+                <section class="license-section">
+                    <h3>Third-party software licenses</h3>
+                    <p><strong>FFmpeg (the included full build)</strong> is distributed under the <strong>GNU General Public License version 3 (GPLv3)</strong> because it includes GPL-licensed components. The full license notice is available at <strong>tools/ffmpeg/LICENSE</strong>.</p>
+                    <p><strong>Real-ESRGAN</strong> is distributed under the <strong>MIT License</strong>. The included notices also contain a separate license for <strong>realsr-ncnn-vulkan</strong>.</p>
+                    <p><strong>Real-ESRGAN model files</strong> are included as separate assets and may have different attribution or license terms. Include the model files and available notices if you redistribute them.</p>
+                </section>
+
+                <section class="support-section">
+                    <h3>Contributors and support</h3>
+                    <p><strong>Contributors:</strong></p>
+                    <ul class="contributor-list">
+                        <li> <a href="https://www.linkedin.com/in/m-setra-satria-imbara/" target="_blank" rel="noreferrer">Bara Ksatria (im_bara)</a></li>
+                    </ul>
+                    <p><strong>GitHub:</strong> <a href="https://github.com/im_bara/Resynthzer" target="_blank" rel="noreferrer">Resynthzer on GitHub</a></p>
+                    <p><strong>Donate:</strong> <a href="https://trakteer.id/zynthnergy_studio/tip" target="_blank" rel="noreferrer">Donate here</a></p>
+                    <p class="support-disclaimer">Donations are entirely voluntary and never required. Resynthzer remains fully usable without a donation. No features, access, or essential support are locked behind donations.</p>
+                </section>
             </div>
 
         </main>
@@ -216,8 +388,42 @@
         <div class="status-copy">
             <strong id="status-title">Resynthzer</strong>
             <span id="status-message"></span>
+            <div id="status-actions" class="status-actions" hidden>
+                <button id="status-open-file" class="status-action-btn" type="button">Open file</button>
+                <button id="status-show-folder" class="status-action-btn secondary" type="button">Show in folder</button>
+            </div>
         </div>
-        <button id="status-close" class="status-close" type="button" aria-label="Close notification">&times;</button>
+        <button id="status-close" class="status-close" type="button" aria-label="Dismiss notification">&times;</button>
+    </div>
+
+    <div id="output-conflict-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="output-conflict-title" hidden>
+        <div class="confirm-modal">
+            <div class="confirm-modal-icon">!</div>
+            <div class="confirm-modal-content">
+                <h2 id="output-conflict-title">Output file already exists</h2>
+                <p class="confirm-modal-copy">A file with this name already exists. What would you like to do?</p>
+                <p id="output-conflict-path" class="confirm-modal-path"></p>
+                <div class="confirm-modal-actions">
+                    <button id="output-conflict-cancel" class="modal-btn muted" type="button">Cancel</button>
+                    <button id="output-conflict-copy" class="modal-btn secondary" type="button">Save a copy</button>
+                    <button id="output-conflict-replace" class="modal-btn danger" type="button">Replace file</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="processing-close-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="processing-close-title" hidden>
+        <div class="confirm-modal">
+            <div class="confirm-modal-icon">!</div>
+            <div class="confirm-modal-content">
+                <h2 id="processing-close-title">Processing is still running</h2>
+                <p class="confirm-modal-copy">What would you like to do?</p>
+                <div class="confirm-modal-actions">
+                    <button id="processing-close-minimise" class="modal-btn secondary" type="button">Continue and minimize</button>
+                    <button id="processing-close-exit" class="modal-btn danger" type="button">Cancel processing and exit</button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <div id="progress-dock" class="progress-dock" aria-live="polite" aria-hidden="true">

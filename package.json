@@ -1,7 +1,7 @@
 {
   "name": "Resynthzer",
-  "version": "1.2.5",
-  "description": "test version - 1.2.5, Ui Fixed, HOT Fix some bugs, add new features, and improve performance.",
+  "version": "1.4.4",
+  "description": "Resynthzer 1.4.4: improved crop controls and VRAM settings",
   "license": "GNU General Public License v3.0",
   "author": "Bara Knight",
   "type": "commonjs",

@@ -1,0 +1,400 @@
+=====================================
+
+Resynthzer
+
+License Agreement & Software Notice
+
+Version 1.4.4
+
+=====================================
+=====================================
+
+
+1. About this Software
+-------------------------------------
+Resynthzer is free and open-source Software designed for local media processing,
+compression, conversion, and AI-assisted image and video processing.
+
+
+Resynthzer is distributed under the GNU General Public License (GPL)
+
+Your rights to use, study, modify, and redistribute GPL-covered parts of Resynthzer
+are governed by the applicable GPL License
+
+the full GPL License text is included with this software in the License file.
+
+nothing in this notice is intended to remove, restrict, or
+override rights granted to you by the GPL
+
+
+2. Your Rights
+-------------------------------------
+
+You may use, study, modify, and redistribute Resynthzer subject to the terms and conditions
+of the applicable GNU GPL License.
+
+you may create modified versions of the software in accordance with GPL
+
+your rights are protected by the applicable License and applicable law.
+
+UNLESS WE FORGOT.
+
+If we accidentally forgot something important, please report it.
+
+We are developers, not omniscient legal entities.
+
+If something is wrong consider it a bug report.
+
+3. Privacy & Offline Operation
+-------------------------------------
+
+Resynthzer is designed to Operate locally on your computer.
+
+your images, videos, and other media are processed locally using Resynthzer
+and its included processing components.
+
+Resynthzer does not require uploading yur media to our servers for normal processing.
+
+we don't sell your data to corporations.
+we don't sell your data to advertisers.
+we don't sell your data to mysterious third parties.
+
+In fact, we don't even know what you're doing with your files.
+
+Your files stay on your computer because, frankly, they are none of our business.
+
+We don't have a secret room full of monitors watching you upscale your 144p video into 16k.
+
+we don't have an intern named 'Ujang' whose job is to inspect your "final_please_real.png"
+
+and no, we don't sell your data to demons.
+
+Mostly because we don't have your data in the first place.
+
+4. Your Files & responsibility
+-------------------------------------
+
+You are responsible for the files and media you process using Resynthzer.
+
+You must have the necessary rights, permissions, or authorization to processthe content you
+provide to the software.
+
+Resynthzer does not grant you ownership or usage rights to third-party content that you process.
+
+we provide the tool.
+
+you are responsible for how you use it.
+
+if you get yourself into legal trouble because of something you did with the software,
+please don't drag us into your problems.
+
+We are not your lawyers.
+
+if you need legal advice, consult an actual lawyer.
+
+we make software, we do not practice law.
+
+5. Third-party software
+-------------------------------------
+
+Resynthzer may include or distribute third-party software, libraries, models,
+codecs, and other components.
+
+These components may be distributed under Licenses different from the Resynthzer License
+
+information about third-party components and their respoective Licenses is avaiable under:
+Settings or in file tools.
+
+please review the applicable Licenses for those components
+third-party software remains subject to its respective Licenses.
+
+6. Modification
+-------------------------------------
+
+You are free to modify Resynthzer in accordance with the applicable GPL License.
+
+However, modifications are made at your own risk.
+
+If your modifications somehow cause your PC to explode, summon a high-level demon, turn
+your cat into a philosopher, or otherwise produce
+consequences that were not documented in the source code.
+
+Don't blame us. We provided the source code.
+
+what you do with it is your responsibility.
+if your cat suddenly starts questioning the meaning of existence, However, we would
+appreciate a bug report.
+
+if your cat becomes a philosopher, congratulations.
+you have discovered a feature we absolutely did not inted to implement.
+
+
+7. No Warranty
+-------------------------------------
+
+Resynthzer is provided "AS IS", without warranty of any kind, to the maximum extent permitted
+by applicable law.
+
+we do not guarantee that Resynthzer will be completely free of bugs, errors,
+interruptions, or compability issue on every possible system.
+
+yes, we tested it.
+
+no, that does not mean we found every bug.
+
+software is like that.
+
+8. System Compatibility
+-------------------------------------
+
+We do not guarantee that Resynthzer will work perfectly on your computer.
+
+your computer may have its own problems.
+
+Maybe your drivers are outdated.
+Maybe your operating system is having a bad day.
+Maybe some random software decided to interfere with ours.
+Maybe your computer just has personal issues.
+
+We don't know.
+We cannot guarantee that Resynthzer will work correctly on every possible hardware and
+software configuration.
+
+if it works perfectly, congratulations.
+if it doesn't, please don't immediately blame us.
+
+talk to your computer first.
+
+it might need therapy.
+
+9. Limitation of Liability
+-------------------------------------
+
+to the maximum extent permitted by applicable law, the developers and contributors shall not
+be liable for damages or losses arising from the use of, inability to use, or
+misuse of Resynthzer.
+
+This provision does not limit any rights or protections that cannot legally be
+exluded under applicable law.
+
+10. Updates
+-------------------------------------
+
+Resynthzer may receive updates bug fixes, security improvements,
+feature changes, or other modifications.
+
+Updates may add, change or remove fuctionality.
+
+Please check the official Project repository for information about new releases and changes.
+
+11. License Termination
+-------------------------------------
+
+Resynthzer and GPL-covered portions of the software remain subject to the GNU
+General Public License.
+
+Nothing in this notice is intended to override the GPL or remove rights granted by the GPL.
+
+because Resynthzer is designed to operate offline, we generally have no magical
+way of knowing what you are doing with the software.
+
+if you violate a provisioin of this notice without violating the applicable GPL License,
+we may not even know about it.
+
+and honestly, we probably won't.
+
+if we somehow do find out, you may receive an extremely professional email containing
+
+            "we are disappointed"
+
+This email may arrived anywhere fromt immediately to approximately once every ten years.
+
+we make no promises about response times.
+
+
+12. DISPUTE RESOLUTION
+-------------------------------------
+
+Any dispute should first be handled through reasonable communication
+and applicable law.
+
+The applicable rights and obligations concerning GPL-covered
+software remain governed by the GNU GPL and applicable law.
+
+We are developers.
+
+We are not lawyers.
+
+We are also not judges.
+
+We do not control the world.
+
+If all else fails, we may settle the dispute through a completely
+unofficial tournament of Rock Paper Scissors in Discord.
+
+This is obviously NOT a legally binding dispute-resolution procedure.
+
+The winner gets bragging rights.
+
+The loser gets absolutely nothing.
+
+Except maybe character development.
+
+
+13. COINCIDENCES & CONSPIRACIES
+-------------------------------
+
+If an unusual event happens immediately after installing or using
+Resynthzer, any apparent connection is purely coincidental.
+
+If Google stock suddenly crashes, your PC starts behaving strangely,
+your cat develops an interest in philosophy, or the moon somehow
+disappears five minutes after clicking "Process":
+
+We assure you:
+
+We did not plan it.
+
+We do not control the world.
+
+We do not control the stock market.
+
+We do not control your computer.
+
+And we certainly do not have a secret underground headquarters.
+
+If two events happen at the same time, that does not mean we caused
+one of them.
+
+Please do not create conspiracy theories about Resynthzer, its
+developers, contributors, or anyone associated with this project.
+
+We are developers, not supervillains.
+
+Although, admittedly, that would be a pretty cool job title.
+
+
+14. THINGS WE DO NOT GUARANTEE
+------------------------------
+
+We do not guarantee that Resynthzer will make your life more
+meaningful.
+
+We do not guarantee that the application will improve your
+productivity, career, artistic abilities, or your chances of
+becoming famous.
+
+We do not guarantee that Resynthzer will not attack you.
+
+We didn't make it do that.
+
+We do not guarantee that your cat will remain a cat.
+
+We do not guarantee that installing Resynthzer will prevent
+Google stock from suddenly crashing.
+
+If Google's stock drops immediately after you install Resynthzer,
+that is not our fault.
+
+We do not control the stock market.
+
+We don't even know how the stock market works.
+
+We make a media processing application.
+
+Please don't blame us for the economy.
+
+If the timing of an event seems suspicious:
+
+It is probably just a coincidence.
+
+Probably.
+
+
+15. USE RESPONSIBLY
+-------------------
+
+Please don't use Resynthzer to violate the rights of others or
+process content you are not authorized to process.
+
+Use the software responsibly.
+
+Don't make us regret making this project.
+
+And please don't make your parents ashamed of you.
+
+One day, we may all have to answer for the choices we make.
+
+Choose wisely.
+
+Treat others with respect.
+
+And don't make questionable decisions just because nobody is
+watching.
+
+We provide the tool.
+
+What you do with it is your responsibility.
+
+Please don't drag us into your problems.
+
+
+16. ACCEPTANCE
+--------------
+
+Please read the applicable license and notices before installing
+Resynthzer.
+
+If you do not agree to the applicable terms, do not install or use
+Resynthzer.
+
+Or install it anyway and regret your decision later while staring
+at yourself in the mirror.
+
+We warned you.
+
+We don't care.
+
+
+If you didn't read the Terms:
+
+    I already know it.
+
+
+================================================================
+                         FINAL NOTICE
+================================================================
+
+Your rights are protected by the applicable license and applicable
+law.
+
+Your files stay on your computer during normal offline processing.
+
+We don't sell your data.
+
+We don't have your data.
+
+We don't control the world.
+
+We don't control the stock market.
+
+We don't summon demons.
+
+We probably don't.
+
+Please don't make us regret giving you buttons.
+
+
+                         Resynthzer
+
+                 Free. Open Source. Local.
+
+                  Your files.
+                  Your computer.
+                  Your responsibility.
+
+                         Probably.
+
+
+© 2026 Resynthzer
+================================================================

@@ -1,0 +1,27 @@
+build/bin
+node_modules
+frontend/dist
+# Binaries & build output
+*.exe
+*.dll
+*.pdb
+*.so
+*.dylib
+bin/
+obj/
+build/
+dist/
+
+# Media
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.wmv
+*.flv
+
+# Archives
+*.zip
+*.rar
+*.7z
+*.tar.gz
