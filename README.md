@@ -8,7 +8,7 @@ A lightweight, all-in-one desktop media processing utility for Windows built wit
 
 ## Features
 - **Video Processing:** Upscale videos using Real-ESRGAN (with automatic FFmpeg CPU fallback if VRAM is insufficient) or compress them without touching the command line.
-- **Photo Tools & Cropping:** Interactive non-destructive cropping with aspect ratio presets (`Freeform`, `1:1`, `4:5`, `3:4`, `16:9`, `9:16`, `Base`) and Magnetic Center Snap guides.
+- **Photo Tools & Cropping:** Interactive non-destructive cropping with aspect ratio presets (`Freeform`, `1:1`, `4:5`, `3:4`, `16:9`, `9:16`, `Base`) and Magnetic Center Snap guides, Also Upscaling or Compressing them.
 - **Audio Compressor:** Simple audio compression workflow.
 - **VRAM Controls:** Adjustable GPU memory usage levels with guidance on memory footprint and processing speed.
 
